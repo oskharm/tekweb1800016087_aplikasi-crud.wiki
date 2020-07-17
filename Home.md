@@ -288,3 +288,14 @@ public function edit($id)
 Pada kode diatas terdapat kdoe ```return redirect()->to(base_url('user'));``` yang berfungsi untuk masuk ke halaman user ketika berhasil login.
 
 # Hasilnya 
+
+![1](https://user-images.githubusercontent.com/62317015/87776579-362cca80-c852-11ea-9d5c-d2714e006649.PNG)
+![2](https://user-images.githubusercontent.com/62317015/87776586-388f2480-c852-11ea-9d24-b51488077841.PNG)
+![3](https://user-images.githubusercontent.com/62317015/87776590-39c05180-c852-11ea-8725-a4b095195028.PNG)
+![4](https://user-images.githubusercontent.com/62317015/87776594-3a58e800-c852-11ea-8a0e-061dcc6b2c00.PNG)
+![5](https://user-images.githubusercontent.com/62317015/87776596-3b8a1500-c852-11ea-80ba-6e59602ec1d1.PNG)
+![6](https://user-images.githubusercontent.com/62317015/87776599-3c22ab80-c852-11ea-87cf-5a3da31b8cd2.PNG)
+![7](https://user-images.githubusercontent.com/62317015/87776605-3d53d880-c852-11ea-8165-7dd56765f8bc.PNG)
+![8](https://user-images.githubusercontent.com/62317015/87776610-3e850580-c852-11ea-8b59-5d81102163a8.PNG)
+![9](https://user-images.githubusercontent.com/62317015/87776616-404ec900-c852-11ea-83ac-161f759a9751.PNG)
+![10](https://user-images.githubusercontent.com/62317015/87776575-34630700-c852-11ea-8fa5-857f3f2e6379.PNG)
