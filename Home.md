@@ -199,4 +199,92 @@ Membuat halaman untuk menampilkan halaman tambah_data. Buatlah kode pada file ``
 ```
 
 Pada kode tag form diatas terdapat ```action="/user/updateData method="POST```
-yang dimana akan mengarahkan ke controller ```user``` dan memanggil  fungsi ```updateData```, untuk method ```POST
+yang dimana akan mengarahkan ke controller ```user``` dan memanggil  fungsi ```updateData```, untuk method ```POST``` berfungsi untuk mengirim data
+
+## 5. Membuat Fungsi Untuk Menambah Data Pada Model
+
+Agar dapat menambah data, maka kita harus membuat fungsi ```saveUser``` untuk menyimpan data user yang ditambahkan. Modifikasilah file ```M_user``` pada direktori ```App/Models``` dan tambahkan kode berikut ini :
+
+```php
+public function saveUser($data)
+	{
+		$query = $this->db->table($this->table)
+			->insert($data);
+		return $query;
+	}
+
+```
+
+## 6.  Membuat Fungsi Untuk Menghapus Data Dan Tambah Data Pada Model
+
+Buatlah fungsi ```deleteUser``` pada ```M_user``` dengan kode seperti berikut ini : 
+
+```php
+public function deleteUser($id)
+	{
+		$query = $this->db->table($this->table)
+			->delete(['user_id' => $id]);
+		return $query;
+	}
+public function updateUser($data, $id)
+	{
+		return $this->db->table('user')->update($data, ['user_id' => $id]);
+	}
+```
+
+## 7. Membuat Fungsi Tambah Data Di Controller User
+
+Tambahkan fungsi tambah data dengan seperti kode dibawah ini : 
+
+```php
+public function tambahdata()
+   {
+      echo view('view_tambah_data');
+   }
+
+   public function save()
+   {
+      $model = new M_user();
+      $data = [
+         'user_nama' => $this->request->getPost('user_nama'),
+         'user_email' => $this->request->getPost('user_email')
+      ];
+      $model->saveUser($data);
+      return redirect()->to('/user');
+   }
+``` 
+
+## 8. Membuat Fungsi Delete Dan Update Pada Controller
+
+Buatlah fungsi ```delete``` pada Controller User dengan kode seperti berikut : 
+
+```php
+public function delete($id)
+   {
+      $model = new M_user();
+      $model->deleteUser($id);
+      return redirect()->to('/user');
+   }
+public function edit($id)
+   {
+      $model = new M_user();
+      $data['user'] = $model->get_user($id)->getRow();
+      return view('user_view_edit', $data);
+   }
+
+   public function updateData()
+   {
+      $model = new M_user();
+      $id = $this->request->getPost('user_id');
+      $data = [
+         'user_nama' => $this->request->getPost('user_nama'),
+         'user_email' => $this->request->getPost('user_email')
+      ];
+      $model->updateUser($data, $id);
+      return redirect()->to('/user');
+   }
+```
+
+Pada kode diatas terdapat kdoe ```return redirect()->to(base_url('user'));``` yang berfungsi untuk masuk ke halaman user ketika berhasil login.
+
+# Hasilnya 
